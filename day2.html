@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Report System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .report {
+      background: white;
+      padding: 15px;
+      margin: 10px auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      max-width: 400px;
+    }
+    .top-students {
+      background: #d1f7d6;
+      padding: 15px;
+      margin: 20px auto;
+      border-radius: 10px;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Reports</h2>
+  <div id="reports"></div>
+
+  <h2>Top Students</h2>
+  <div id="top"></div>
+
+  <script>
+    // 1. تعريف الطلاب
+    let students = [
+      { name: "Omar", marks: [90, 85, 95], address: { city: "Cairo" } },
+      { name: "Layla", marks: [70, 80, 75] },
+      { name: "Ahmed", marks: [88, 92, 85], address: { city: "Giza" } }
+    ];
+
+    // 2. دالة عرض التقرير
+    function showReport({ name, marks = [], address }) {
+      try {
+        let total = marks.reduce((sum, m) => sum + m, 0);
+        let avg = marks.length > 0 ? total / marks.length : 0;
+
+        return `
+          <div class="report">
+            <p><b>Name:</b> ${name}</p>
+            <p><b>City:</b> ${address?.city ?? "Not Available"}</p>
+            <p><b>Total Marks:</b> ${total}</p>
+            <p><b>Average Marks:</b> ${avg.toFixed(2)}</p>
+          </div>
+        `;
+      } catch (err) {
+        return <div class="report">⚠ Error while showing report</div>;
+      }
+    }
+
+    // 3. نضيف طالب جديد
+    let newStudent = { name: "Sara", marks: [100, 100, 90], address: { city: "Alexandria" } };
+    let fullStudent = { ...newStudent, graduated: true };
+    students.push(fullStudent);
+
+    // 4. نعرض كل الطلاب
+    document.getElementById("reports").innerHTML = students.map(showReport).join("");
+
+    // 5. نعرض الطلاب المتفوقين
+    let topStudents = students.filter(s => {
+      let total = s.marks.reduce((sum, m) => sum + m, 0);
+      let avg = total / s.marks.length;
+      return avg >= 85;
+    });
+
+    document.getElementById("top").innerHTML = `
+      <div class="top-students">
+        ${topStudents.map(s => <p>⭐ ${s.name}</p>).join("")}
+      </div>
+    `;
+  </script>
+</body>
+</html>
