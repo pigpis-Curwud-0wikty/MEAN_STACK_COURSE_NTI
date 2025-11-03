@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JavaScript Assignments Demo</title>
+</head>
+<body>
+  <h1>JavaScript Assignments Demo</h1>
+
+  <!-- Task 2 UI -->
+  <h2>Task 2: Event Handling</h2>
+  <p id="message">This is the default message.</p>
+  <button id="btn1">Click Me (Hello)</button>
+  <button id="btn2">Click Me (Goodbye)</button>
+
+  <hr />
+
+  <h2>Task 3: Promise Result</h2>
+  <p id="promiseResult">Waiting for result...</p>
+
+  <!-- Task 1 + Task 3 Script -->
+  <script type="module">
+    // -------- Task 1: Modules --------
+    // Calculator object
+    const calculator = {
+      add: (a, b) => a + b,
+      subtract: (a, b) => a - b,
+      multiply: (a, b) => a * b,
+      divide: (a, b) => {
+        if (b === 0) return "Error: Division by zero.";
+        return a / b;
+      },
+    };
+
+    // Named function
+    function square(n) {
+      return n * n;
+    }
+
+    console.log("=== Task 1: Calculator Demo ===");
+    console.log("Addition (5+3):", calculator.add(5, 3));
+    console.log("Subtraction (10-4):", calculator.subtract(10, 4));
+    console.log("Multiplication (6*7):", calculator.multiply(6, 7));
+    console.log("Division (20/5):", calculator.divide(20, 5));
+    console.log("Division by zero (10/0):", calculator.divide(10, 0));
+    console.log("Square of 9:", square(9));
+
+    // -------- Task 2: Events --------
+    const message = document.getElementById("message");
+    const btn1 = document.getElementById("btn1");
+    const btn2 = document.getElementById("btn2");
+
+    btn1.addEventListener("click", () => {
+      message.textContent = "Hello! You clicked the first button.";
+    });
+
+    btn2.addEventListener("click", () => {
+      message.textContent = "Goodbye! You clicked the second button.";
+    });
+
+    message.addEventListener("mouseover", () => {
+      message.style.color = "blue";
+    });
+
+    message.addEventListener("mouseout", () => {
+      message.style.color = "black";
+    });
+
+    // -------- Task 3: Promises --------
+    function loadData(number) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (number < 0) reject("Error: invalid number");
+          else resolve("Data loaded! Number: " + number);
+        }, 2000);
+      });
+    }
+
+    const promiseResult = document.getElementById("promiseResult");
+
+    loadData(5)
+      .then((res) => {
+        console.log(res);
+        promiseResult.textContent = res;
+      })
+      .catch((err) => {
+        console.error(err);
+        promiseResult.textContent = err;
+      });
+
+    // Test error case
+    loadData(-1).catch((err) => console.error("Second test:", err));
+  </script>
+</body>
+</html>
