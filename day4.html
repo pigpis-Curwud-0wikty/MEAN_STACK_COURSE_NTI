@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Assignments</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    button { margin: 10px 0; padding: 8px 12px; cursor: pointer; }
+    .output { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>📝 JavaScript Assignments</h1>
+
+  <!-- Assignment 1 -->
+  <h2>Assignment 1: Fetch with Promises</h2>
+  <button id="loadUsers">Load Users</button>
+  <div id="usersOutput" class="output"></div>
+
+  <!-- Assignment 2 -->
+  <h2>Assignment 2: Fetch with Async/Await</h2>
+  <button id="loadPosts">Load Posts</button>
+  <div id="postsOutput" class="output"></div>
+
+  <!-- Assignment 3 -->
+  <h2>Assignment 3: Error Object</h2>
+  <div id="errorOutput" class="output"></div>
+
+  <!-- Assignment 4 -->
+  <h2>Assignment 4: Basic Class</h2>
+  <div id="classOutput" class="output"></div>
+
+  <script>
+    // ---------------- Assignment 1 ----------------
+    document.getElementById("loadUsers").addEventListener("click", () => {
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then((res) => res.json())
+        .then((data) => {
+          let firstThree = data.slice(0, 3);
+          let html = firstThree.map(
+            (u) => `<p><strong>${u.name}</strong> (${u.username}) - ${u.email}</p>`
+          ).join("");
+          document.getElementById("usersOutput").innerHTML = html;
+        })
+        .catch(() => {
+          document.getElementById("usersOutput").textContent =
+            "⚠ Could not load users";
+        });
+    });
+
+    // ---------------- Assignment 2 ----------------
+    document.getElementById("loadPosts").addEventListener("click", async () => {
+      try {
+        let res = await fetch("https://jsonplaceholder.typicode.com/posts");
+        let data = await res.json();
+        let lastFive = data.slice(-5); // آخر 5
+        let html = lastFive.map(
+          (p) => `<p><strong>ID:</strong> ${p.id}<br><strong>${p.title}</strong><br>${p.body}</p>`
+        ).join("<hr/>");
+        document.getElementById("postsOutput").innerHTML = html;
+      } catch (err) {
+        document.getElementById("postsOutput").textContent =
+          "⚠ Posts could not be loaded";
+      }
+    });
+
+    // ---------------- Assignment 3 ----------------
+    function divide(a, b) {
+      if (typeof a !== "number" || typeof b !== "number") {
+        throw new Error("Inputs must be numbers");
+      }
+      if (b === 0) {
+        throw new Error("Cannot divide by zero");
+      }
+      return a / b;
+    }
+
+    let errorOutput = document.getElementById("errorOutput");
+
+    function testDivide(a, b) {
+      try {
+        let result = divide(a, b);
+        errorOutput.innerHTML += `<p>${a} ÷ ${b} = ${result}</p>`;
+      } catch (err) {
+        errorOutput.innerHTML += `<p><strong>${err.name}:</strong> ${err.message}</p>`;
+      }
+    }
+
+    // Test cases
+    testDivide(10, 2);   //
+    testDivide(5, 0);    // divide by zero
+    testDivide("x", 3);  // wrong type
+
+    // ---------------- Assignment 4 ----------------
+    class Person {
+      constructor(name, age) {
+        this.name = name;
+        this.age = age;
+      }
+
+      sayHello() {
+        return `Hello, my name is ${this.name} and I am ${this.age} years old.`;
+      }
+
+      isAdult() {
+        return this.age >= 18;
+      }
+
+      celebrateBirthday() {
+        this.age++;
+        return `🎉 Happy Birthday ${this.name}! You are now ${this.age} years old.`;
+      }
+    }
+
+    let omar = new Person("Omar", 25);
+    let layla = new Person("Layla", 16);
+
+    let classOutput = document.getElementById("classOutput");
+    [omar, layla].forEach((p) => {
+      classOutput.innerHTML += `<p>${p.sayHello()}<br>
+        Adult? ${p.isAdult()}<br>
+        ${p.celebrateBirthday()}<br>
+        Now age: ${p.age}</p><hr/>`;
+    });
+  </script>
+</body>
+</html>
