@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-File Document Upload Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #4a5568;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f7fafc;
+        }
+        
+        .section h3 {
+            color: #2d3748;
+            margin-top: 0;
+        }
+        
+        .file-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            background: white;
+            margin: 10px 0;
+        }
+        
+        .file-input:hover {
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .response {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .success {
+            background: #c6f6d5;
+            border: 1px solid #9ae6b4;
+            color: #22543d;
+        }
+        
+        .error {
+            background: #fed7d7;
+            border: 1px solid #feb2b2;
+            color: #742a2a;
+        }
+        
+        .info {
+            background: #bee3f8;
+            border: 1px solid #90cdf4;
+            color: #2a4365;
+        }
+        
+        .file-info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .endpoint-test {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📤 Multi-File Document Upload API Test</h1>
+        
+        <!-- File Upload Section -->
+        <div class="section">
+            <h3>📁 Upload Documents (PDF & DOCX only)</h3>
+            <form id="uploadForm">
+                <input 
+                    type="file" 
+                    id="fileInput" 
+                    name="documents" 
+                    multiple 
+                    accept=".pdf,.docx"
+                    class="file-input"
+                >
+                <div class="file-info">
+                    ✅ Allowed: PDF, DOCX files only<br>
+                    📏 Max size: 5MB per file<br>
+                    📊 Max files: 5 files per upload
+                </div>
+                <button type="submit">Upload Files</button>
+            </form>
+            <div id="uploadResponse"></div>
+        </div>
+        
+        <!-- File Listing Section -->
+        <div class="section">
+            <h3>📋 List Uploaded Files</h3>
+            <div class="endpoint-test">
+                <button onclick="listFiles()">List All Files</button>
+                <button onclick="listFiles('pdf')">List PDF Files</button>
+                <button onclick="listFiles('docx')">List DOCX Files</button>
+            </div>
+            <div id="listResponse"></div>
+        </div>
+        
+        <!-- API Documentation Section -->
+        <div class="section">
+            <h3>📖 API Documentation</h3>
+            <button onclick="getApiDocs()">Get API Documentation</button>
+            <div id="docsResponse"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        
+        // Handle file upload
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('fileInput');
+            const responseDiv = document.getElementById('uploadResponse');
+            
+            if (fileInput.files.length === 0) {
+                showResponse(responseDiv, 'Please select at least one file', 'error');
+                return;
+            }
+            
+            const formData = new FormData();
+            for (let file of fileInput.files) {
+                formData.append('documents', file);
+            }
+            
+            try {
+                showResponse(responseDiv, 'Uploading files...', 'info');
+                
+                const response = await fetch(`${API_BASE}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showResponse(responseDiv, JSON.stringify(result, null, 2), 'success');
+                } else {
+                    showResponse(responseDiv, JSON.stringify(result, null, 2), 'error');
+                }
+            } catch (error) {
+                showResponse(responseDiv, `Network Error: ${error.message}`, 'error');
+            }
+        });
+        
+        // List files function
+        async function listFiles(type = '') {
+            const responseDiv = document.getElementById('listResponse');
+            
+            try {
+                showResponse(responseDiv, 'Loading files...', 'info');
+                
+                const url = type ? `${API_BASE}/files?type=${type}` : `${API_BASE}/files`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showResponse(responseDiv, JSON.stringify(result, null, 2), 'success');
+                } else {
+                    showResponse(responseDiv, JSON.stringify(result, null, 2), 'error');
+                }
+            } catch (error) {
+                showResponse(responseDiv, `Network Error: ${error.message}`, 'error');
+            }
+        }
+        
+        // Get API documentation
+        async function getApiDocs() {
+            const responseDiv = document.getElementById('docsResponse');
+            
+            try {
+                showResponse(responseDiv, 'Loading API documentation...', 'info');
+                
+                const response = await fetch(`${API_BASE}/`);
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showResponse(responseDiv, JSON.stringify(result, null, 2), 'success');
+                } else {
+                    showResponse(responseDiv, JSON.stringify(result, null, 2), 'error');
+                }
+            } catch (error) {
+                showResponse(responseDiv, `Network Error: ${error.message}`, 'error');
+            }
+        }
+        
+        // Helper function to show responses
+        function showResponse(element, message, type) {
+            element.innerHTML = `<div class="response ${type}">${message}</div>`;
+        }
+        
+        // File input change handler to show selected files
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            const files = e.target.files;
+            console.log('Selected files:', Array.from(files).map(f => ({
+                name: f.name,
+                size: `${(f.size / 1024).toFixed(2)} KB`,
+                type: f.type
+            })));
+        });
+    </script>
+</body>
+</html>

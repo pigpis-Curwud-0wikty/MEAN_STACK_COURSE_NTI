@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Server Lab</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .image-container {
+            margin: 2rem 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature h3 {
+            margin-top: 0;
+            color: #ffd700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Welcome to My Static Site</h1>
+        <p>This is a demonstration of serving static files using Express.js with the express.static() middleware and the
+            path module.</p>
+
+        <div class="image-container">
+            <img src="./1_2.3.2.webp" alt="Sample Image" />
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>Static Files</h3>
+                <p>Serving HTML, CSS, and images seamlessly</p>
+            </div>
+            <div class="feature">
+                <h3>Path Module</h3>
+                <p>Using Node.js path module for cross-platform compatibility</p>
+            </div>
+            <div class="feature">
+                <h3>Express.js</h3>
+                <p>Powered by Express.js static middleware</p>
+            </div>
+        </div>
+
+        <p style="margin-top: 2rem; font-size: 1rem; opacity: 0.7;">
+            Server running on port 3000 | Built with Express.js & Node.js
+        </p>
+    </div>
+</body>
+
+</html>
