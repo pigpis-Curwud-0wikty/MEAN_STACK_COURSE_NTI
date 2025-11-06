@@ -1,0 +1,15 @@
+2025-11-03 18:27:41 [info] : 🚀 Server running on http://localhost:3000
+2025-11-03 18:27:41 [error] : Redis connection failed: 
+2025-11-03 18:27:41 [error] : Redis connection failed: 
+2025-11-03 18:27:41 [error] : Redis connection failed: 
+2025-11-03 18:27:42 [error] : Redis connection failed: 
+2025-11-03 18:27:42 [error] : Redis connection failed: 
+2025-11-03 18:27:43 [error] : Redis connection failed: 
+2025-11-03 18:27:45 [error] : Redis connection failed: 
+2025-11-03 18:27:47 [error] : Redis connection failed: 
+2025-11-03 18:27:49 [error] : Redis connection failed: 
+2025-11-06T08:50:59.768Z [INFO]: ✅ Connected to Redis Cloud successfully!
+2025-11-06T08:51:53.672Z [INFO]: 🌐 Data fetched from API and cached in Redis
+2025-11-06T08:52:28.685Z [INFO]: 🧹 Redis cache cleared
+2025-11-06T08:57:56.864Z [INFO]: Connected to Redis Cloud successfully!
+2025-11-06T09:03:43.018Z [INFO]: Data fetched from API and cached in Redis
