@@ -1,0 +1,39 @@
+openapi: 3.0.0
+info:
+  title: Book API
+  version: 1.0.0
+  description: Simple API for managing books
+paths:
+  /books:
+    get:
+      summary: Get all books
+      responses:
+        "200":
+          description: List of all books
+    post:
+      summary: Add a new book
+      responses:
+        "201":
+          description: Book added successfully
+  /books/{id}:
+    get:
+      summary: Get one book by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Book details
+    put:
+      summary: Update book info
+      responses:
+        "200":
+          description: Book updated
+    delete:
+      summary: Delete a book
+      responses:
+        "200":
+          description: Book deleted
